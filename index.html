@@ -456,6 +456,7 @@
       z-index: 3;
     }
 
+    /* Mode 1 Foto (Tetap seperti awal) */
     .photo-box {
       width: 100%;
       aspect-ratio: 4 / 4.3;
@@ -476,29 +477,82 @@
       animation: kenBurnsZoom 9s ease-in-out infinite alternate;
     }
 
+    /* Mode Grid 2, 3, dan 4 Foto dalam 1 Halaman */
+    .photo-grid {
+      width: 100%;
+      aspect-ratio: 4 / 4.35;
+      display: grid;
+      gap: 7px;
+      border-radius: 10px;
+    }
+
+    /* Grid 2 Foto: Susun atas & bawah vertikal */
+    .photo-grid.grid-2 {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    /* Grid 3 Foto: 1 lebar di atas + 2 berdampingan di bawah */
+    .photo-grid.grid-3 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1.15fr 1fr;
+    }
+    .photo-grid.grid-3 .grid-cell:first-child {
+      grid-column: span 2;
+    }
+
+    /* Grid 4 Foto: 2x2 simetris */
+    .photo-grid.grid-4 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .grid-cell {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #fcecf1;
+      border: 1.5px solid #f7dce4;
+      box-shadow: 0 2px 6px rgba(145, 72, 94, 0.1);
+      position: relative;
+    }
+
+    .grid-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .animate-in .grid-cell:nth-child(1) img { animation: kenBurnsZoom 8.5s ease-in-out infinite alternate; }
+    .animate-in .grid-cell:nth-child(2) img { animation: kenBurnsZoom 9.5s ease-in-out 0.8s infinite alternate; }
+    .animate-in .grid-cell:nth-child(3) img { animation: kenBurnsZoom 9s ease-in-out 1.4s infinite alternate; }
+    .animate-in .grid-cell:nth-child(4) img { animation: kenBurnsZoom 10s ease-in-out 2s infinite alternate; }
+
     @keyframes kenBurnsZoom {
       0% { transform: scale(1); }
       100% { transform: scale(1.07); }
     }
 
     .caption-area {
-      margin-top: 12px;
+      margin-top: 10px;
       text-align: center;
     }
 
     .memory-caption {
       font-family: 'Caveat', cursive;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--rose-dark);
-      line-height: 1.2;
+      line-height: 1.18;
       word-break: break-word;
     }
 
     .memory-date {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--gold-accent);
-      margin-top: 4px;
+      margin-top: 3px;
       font-weight: 600;
     }
 
@@ -600,7 +654,7 @@
       text-align: center;
     }
 
-    /* ================= MODAL UPLOAD FOTO ================= */
+    /* ================= MODAL UPLOAD FOTO & PILIHAN GRID ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -610,16 +664,18 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
       width: 100%;
       max-width: 400px;
+      max-height: 90dvh;
+      overflow-y: auto;
       background: #fffafb;
       border-radius: 24px;
-      padding: 20px;
+      padding: 18px;
       border: 2px solid #f7cad7;
       box-shadow: 0 20px 45px rgba(82, 34, 49, 0.28);
       animation: slideUp 0.28s ease-out;
@@ -633,7 +689,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .modal-header h3 {
       font-family: 'Playfair Display', serif;
@@ -651,33 +707,105 @@
       cursor: pointer;
     }
 
-    .upload-box {
+    /* Tombol Opsi Jumlah Foto per Halaman */
+    .layout-picker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .layout-option-btn {
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: 1.5px solid #f0c2d0;
+      background: #ffffff;
+      color: var(--rose-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .layout-option-btn.active {
+      background: linear-gradient(135deg, #fbe2ea, #f5c6d5);
+      border-color: #d46b89;
+      box-shadow: 0 3px 10px rgba(212, 107, 137, 0.22);
+    }
+
+    /* Ikon mini preview grid di dalam tombol */
+    .mini-grid-icon {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      gap: 2px;
+    }
+    .mini-grid-icon span {
+      background: #d46b89;
+      border-radius: 2px;
+      display: block;
+    }
+    .mini-1 { grid-template-columns: 1fr; }
+    .mini-2 { grid-template-rows: 1fr 1fr; }
+    .mini-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .mini-3 span:first-child { grid-column: span 2; }
+    .mini-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+
+    /* Slot Upload Foto Dinamis */
+    .upload-slots-grid {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .upload-slots-grid.slots-1 { grid-template-columns: 1fr; }
+    .upload-slots-grid.slots-2 { grid-template-columns: 1fr 1fr; }
+    .upload-slots-grid.slots-3 { grid-template-columns: 1fr 1fr; }
+    .upload-slots-grid.slots-3 .upload-slot:first-child { grid-column: span 2; }
+    .upload-slots-grid.slots-4 { grid-template-columns: 1fr 1fr; }
+
+    .upload-slot {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       border: 2px dashed #e5a3b6;
       background: #fff2f6;
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 10px;
       cursor: pointer;
       text-align: center;
-      margin-bottom: 12px;
-      min-height: 145px;
+      min-height: 110px;
+      position: relative;
       overflow: hidden;
     }
-    .upload-box img {
-      max-height: 180px;
-      border-radius: 10px;
+    .slots-1 .upload-slot { min-height: 145px; }
+
+    .upload-slot img {
+      width: 100%;
+      height: 105px;
+      border-radius: 9px;
       object-fit: cover;
     }
-    .upload-box span {
-      font-size: 13px;
+    .slots-1 .upload-slot img {
+      height: 165px;
+    }
+
+    .upload-slot span {
+      font-size: 12.5px;
       color: var(--rose-text);
       font-weight: 600;
     }
+    .upload-slot small {
+      font-size: 10.5px;
+      color: #a96c7e;
+      margin-top: 2px;
+    }
 
-    .field-group { margin-bottom: 12px; }
+    .field-group { margin-bottom: 10px; }
     .field-group label {
       display: block;
       font-size: 12px;
@@ -709,6 +837,7 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(207, 98, 129, 0.35);
+      margin-top: 2px;
     }
     .save-memory-btn:disabled { opacity: 0.6; cursor: wait; }
   </style>
@@ -751,11 +880,31 @@
         <button class="close-modal" id="closeUploadBtn">×</button>
       </div>
 
-      <label class="upload-box" for="photoInput" id="uploadPreviewBox">
-        <span>Pilih Foto dari Galeri HP</span>
-        <small style="color:#a96c7e; margin-top:4px;">Otomatis dikompres agar animasi ringan</small>
-      </label>
-      <input type="file" id="photoInput" accept="image/*" hidden />
+      <!-- Pilihan Jumlah Foto dalam 1 Halaman -->
+      <div class="field-group">
+        <label>Isi Berapa Foto di Halaman Ini?</label>
+        <div class="layout-picker" id="layoutPicker">
+          <button type="button" class="layout-option-btn active" data-count="1">
+            <div class="mini-grid-icon mini-1"><span></span></div>
+            <span>1 Foto</span>
+          </button>
+          <button type="button" class="layout-option-btn" data-count="2">
+            <div class="mini-grid-icon mini-2"><span></span><span></span></div>
+            <span>2 Foto</span>
+          </button>
+          <button type="button" class="layout-option-btn" data-count="3">
+            <div class="mini-grid-icon mini-3"><span></span><span></span><span></span></div>
+            <span>3 Foto</span>
+          </button>
+          <button type="button" class="layout-option-btn" data-count="4">
+            <div class="mini-grid-icon mini-4"><span></span><span></span><span></span><span></span></div>
+            <span>4 Foto</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Area Pilih Foto Sesuai Jumlah Grid -->
+      <div class="upload-slots-grid slots-1" id="uploadSlotsContainer"></div>
 
       <div class="field-group">
         <label for="captionInput">Cerita / Caption Singkat</label>
@@ -782,9 +931,10 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // =========================================================================
-    // INSTRUMEN BACKSOUND ROMANTIS (PIANO & MUSIC BOX LEMBUT TANPA FILE EKSTERNAL)
+    // INSTRUMEN BACKSOUND ROMANTIS (LEBIH KENCANG, JERNIH & HANGAT DI HP)
     // =========================================================================
     let audioCtx = null;
+    let masterCompressor = null;
     let isMusicPlaying = false;
     let musicLoopTimer = null;
     let musicStep = 0;
@@ -792,32 +942,31 @@
     const musicToggleBtn = document.getElementById("musicToggleBtn");
     const musicLabel = document.getElementById("musicLabel");
 
-    // Melodi & akor ballad romantis lembut (dalam Hz)
     const romanticSequence = [
       // Bar 1-2: Cmaj7
-      { bass: 130.81, arp: 261.63, mel: 523.25, dur: 1.4 },
-      { bass: null,   arp: 329.63, mel: 493.88, dur: 0.7 },
-      { bass: null,   arp: 392.00, mel: 523.25, dur: 0.7 },
-      { bass: null,   arp: 493.88, mel: 659.25, dur: 1.4 },
+      { bass: 130.81, arp: 261.63, mel: 523.25, dur: 1.35 },
+      { bass: null,   arp: 329.63, mel: 493.88, dur: 0.68 },
+      { bass: null,   arp: 392.00, mel: 523.25, dur: 0.68 },
+      { bass: null,   arp: 493.88, mel: 659.25, dur: 1.35 },
       // Bar 3-4: Am7
-      { bass: 110.00, arp: 220.00, mel: 587.33, dur: 1.4 },
-      { bass: null,   arp: 261.63, mel: 523.25, dur: 0.7 },
-      { bass: null,   arp: 329.63, mel: 493.88, dur: 0.7 },
-      { bass: null,   arp: 392.00, mel: 440.00, dur: 1.4 },
+      { bass: 110.00, arp: 220.00, mel: 587.33, dur: 1.35 },
+      { bass: null,   arp: 261.63, mel: 523.25, dur: 0.68 },
+      { bass: null,   arp: 329.63, mel: 493.88, dur: 0.68 },
+      { bass: null,   arp: 392.00, mel: 440.00, dur: 1.35 },
       // Bar 5-6: Fmaj7
-      { bass: 174.61, arp: 261.63, mel: 440.00, dur: 1.4 },
-      { bass: null,   arp: 349.23, mel: 493.88, dur: 0.7 },
-      { bass: null,   arp: 440.00, mel: 523.25, dur: 0.7 },
-      { bass: null,   arp: 523.25, mel: 659.25, dur: 1.4 },
+      { bass: 174.61, arp: 261.63, mel: 440.00, dur: 1.35 },
+      { bass: null,   arp: 349.23, mel: 493.88, dur: 0.68 },
+      { bass: null,   arp: 440.00, mel: 523.25, dur: 0.68 },
+      { bass: null,   arp: 523.25, mel: 659.25, dur: 1.35 },
       // Bar 7-8: Gsus4 -> G
-      { bass: 196.00, arp: 293.66, mel: 587.33, dur: 1.4 },
-      { bass: null,   arp: 392.00, mel: 523.25, dur: 0.7 },
-      { bass: null,   arp: 493.88, mel: 493.88, dur: 0.7 },
-      { bass: null,   arp: 392.00, mel: 392.00, dur: 1.4 }
+      { bass: 196.00, arp: 293.66, mel: 587.33, dur: 1.35 },
+      { bass: null,   arp: 392.00, mel: 523.25, dur: 0.68 },
+      { bass: null,   arp: 493.88, mel: 493.88, dur: 0.68 },
+      { bass: null,   arp: 392.00, mel: 392.00, dur: 1.35 }
     ];
 
-    function playSoftNote(freq, duration, volume, type = "sine") {
-      if (!audioCtx || !freq) return;
+    function playRichNote(freq, duration, volume, type = "sine", addBellHarmonic = false) {
+      if (!audioCtx || !freq || !masterCompressor) return;
       const now = audioCtx.currentTime;
 
       const osc = audioCtx.createOscillator();
@@ -828,36 +977,62 @@
       osc.frequency.setValueAtTime(freq, now);
 
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1150, now);
+      filter.frequency.setValueAtTime(2400, now);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.65);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.7);
 
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(masterCompressor);
 
       osc.start(now);
-      osc.stop(now + duration + 0.75);
+      osc.stop(now + duration + 0.8);
+
+      // Lapisan kilau music-box oktaf atas agar terdengar jelas di speaker HP
+      if (addBellHarmonic) {
+        const bellOsc = audioCtx.createOscillator();
+        const bellGain = audioCtx.createGain();
+        bellOsc.type = "sine";
+        bellOsc.frequency.setValueAtTime(freq * 2, now);
+
+        bellGain.gain.setValueAtTime(0.0001, now);
+        bellGain.gain.linearRampToValueAtTime(volume * 0.28, now + 0.02);
+        bellGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.85);
+
+        bellOsc.connect(bellGain);
+        bellGain.connect(masterCompressor);
+
+        bellOsc.start(now);
+        bellOsc.stop(now + duration * 0.9);
+      }
     }
 
     function tickMusic() {
       if (!isMusicPlaying) return;
       const step = romanticSequence[musicStep % romanticSequence.length];
 
-      if (step.bass) playSoftNote(step.bass, step.dur * 1.9, 0.045, "sine");
-      if (step.arp)  playSoftNote(step.arp,  step.dur * 1.2, 0.028, "triangle");
-      if (step.mel)  playSoftNote(step.mel,  step.dur * 1.3, 0.036, "sine");
+      if (step.bass) playRichNote(step.bass, step.dur * 1.85, 0.20, "sine", false);
+      if (step.arp)  playRichNote(step.arp,  step.dur * 1.15, 0.13, "triangle", false);
+      if (step.mel)  playRichNote(step.mel,  step.dur * 1.35, 0.24, "sine", true);
 
       musicStep++;
-      musicLoopTimer = setTimeout(tickMusic, step.dur * 680);
+      musicLoopTimer = setTimeout(tickMusic, step.dur * 660);
     }
 
     function startRomanticMusic() {
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContextClass();
+
+        masterCompressor = audioCtx.createDynamicsCompressor();
+        masterCompressor.threshold.setValueAtTime(-14, audioCtx.currentTime);
+        masterCompressor.knee.setValueAtTime(12, audioCtx.currentTime);
+        masterCompressor.ratio.setValueAtTime(4, audioCtx.currentTime);
+        masterCompressor.attack.setValueAtTime(0.01, audioCtx.currentTime);
+        masterCompressor.release.setValueAtTime(0.25, audioCtx.currentTime);
+        masterCompressor.connect(audioCtx.destination);
       }
       if (audioCtx.state === "suspended") {
         audioCtx.resume();
@@ -886,7 +1061,6 @@
       }
     });
 
-    // Otomatis mulai musik lembut saat layar disentuh/digeser pertama kali
     function autoUnlockMusic() {
       if (!isMusicPlaying) {
         startRomanticMusic();
@@ -912,7 +1086,6 @@
       </svg>
     `);
 
-    // Daftar halaman buku (Index 0 = Sampul, Index 1 = Surat Pembuka, Index 2+ = Foto dari Supabase)
     let pages = [
       { type: "cover" },
       {
@@ -924,7 +1097,6 @@
 
     let currentIndex = 0;
     let isAnimating = false;
-    let selectedFile = null;
 
     const underPage = document.getElementById("underPage");
     const activePage = document.getElementById("activePage");
@@ -946,7 +1118,6 @@
       sparklesEl.appendChild(s);
     }
 
-    // Generate posisi 28 butir mutiara membentuk bingkai hati sempurna
     function buildPearlRingHTML() {
       let pearls = "";
       const count = 28;
@@ -961,7 +1132,19 @@
       return pearls;
     }
 
-    // Render HTML untuk masing-masing tipe halaman
+    // Ubah isi image_url (bisa 1 link atau daftar JSON link untuk grid) menjadi array URL
+    function parseImageUrls(rawUrl) {
+      if (!rawUrl) return [];
+      const trimmed = rawUrl.trim();
+      if (trimmed.startsWith("[")) {
+        try {
+          const arr = JSON.parse(trimmed);
+          if (Array.isArray(arr)) return arr;
+        } catch (e) {}
+      }
+      return [trimmed];
+    }
+
     function renderPageContent(index, animate = false) {
       const item = pages[index];
       if (!item) return "";
@@ -975,7 +1158,6 @@
             <div class="lace-band lace-bottom" style="background-image:url('data:image/svg+xml,${laceSvg}')"></div>
 
             <div class="heart-medallion">
-              <!-- Renda Organza Hati -->
               <svg class="heart-ruffle-svg" viewBox="0 0 240 220">
                 <path d="M120 198 C120 198 22 135 22 72 C22 38 48 16 78 16 C98 16 113 27 120 40 C127 27 142 16 162 16 C192 16 218 38 218 72 C218 135 120 198 120 198 Z"
                   fill="rgba(255,255,255,0.45)" stroke="rgba(255,255,255,0.9)" stroke-width="6" stroke-dasharray="6 4"/>
@@ -983,10 +1165,8 @@
                   fill="#f3bdcc" stroke="#ffffff" stroke-width="2"/>
               </svg>
 
-              <!-- Lingkaran Mutiara Hati -->
               <div class="pearl-ring">${buildPearlRingHTML()}</div>
 
-              <!-- Pita Putih & Judul Alra Memories -->
               <div class="heart-center-content">
                 <svg class="satin-bow" viewBox="0 0 80 50">
                   <path d="M40 24 C22 6 6 12 10 26 C13 36 28 32 40 25 Z" fill="#ffffff" stroke="#e5cfd6" stroke-width="1"/>
@@ -1028,22 +1208,41 @@
         `;
       }
 
-      // Halaman Foto Kenangan
+      // Halaman Foto Kenangan (1 Foto Tunggal ATAU Grid 2/3/4 Foto)
+      const urls = item.urls || parseImageUrls(item.image_url);
+      let mediaHTML = "";
+
+      if (urls.length <= 1) {
+        // Desain 1 foto tunggal tetap persis seperti sebelumnya
+        mediaHTML = `
+          <div class="photo-box">
+            <img src="${urls[0]}" alt="Kenangan" loading="eager" />
+          </div>
+        `;
+      } else {
+        // Desain Grid 2, 3, atau 4 foto
+        const gridClass = `grid-${Math.min(urls.length, 4)}`;
+        const cells = urls.slice(0, 4).map((u, idx) => `
+          <div class="grid-cell">
+            <img src="${u}" alt="Kenangan ${idx + 1}" loading="eager" />
+          </div>
+        `).join("");
+        mediaHTML = `<div class="photo-grid ${gridClass}">${cells}</div>`;
+      }
+
       return `
         <div class="inner-page ${animate ? "animate-in" : ""}">
           <div class="spine-shadow"></div>
           <div class="inner-border"></div>
           <div class="page-header">
             <span class="page-tag">Alra Memories</span>
-            <button class="delete-btn" onclick="deleteMemory('${item.id}', '${item.image_url}')">Hapus</button>
+            <button class="delete-btn" onclick="deleteMemory('${item.id}')">Hapus</button>
           </div>
 
           <div class="memory-card-wrap">
             <div class="polaroid-frame">
               <div class="polaroid-ribbon">Our Memory #${index - 1}</div>
-              <div class="photo-box">
-                <img src="${item.image_url}" alt="Kenangan" loading="eager" />
-              </div>
+              ${mediaHTML}
               <div class="caption-area">
                 <div class="memory-caption">${escapeHtml(item.caption || "Momen berdua")}</div>
                 ${item.memory_date ? `<div class="memory-date">${escapeHtml(item.memory_date)}</div>` : ""}
@@ -1180,6 +1379,7 @@
           type: "photo",
           id: row.id,
           image_url: row.image_url,
+          urls: parseImageUrls(row.image_url),
           caption: row.caption,
           memory_date: row.memory_date
         }));
@@ -1193,31 +1393,71 @@
     }
 
     // =========================================================================
-    // UPLOAD & KOMPRES FOTO OTOMATIS DARI HP
+    // MODAL UPLOAD FOTO DENGAN PILIHAN JUMLAH FOTO (1, 2, 3, 4)
     // =========================================================================
     const uploadModal = document.getElementById("uploadModal");
     const openUploadBtn = document.getElementById("openUploadBtn");
     const closeUploadBtn = document.getElementById("closeUploadBtn");
-    const photoInput = document.getElementById("photoInput");
-    const uploadPreviewBox = document.getElementById("uploadPreviewBox");
+    const layoutPicker = document.getElementById("layoutPicker");
+    const uploadSlotsContainer = document.getElementById("uploadSlotsContainer");
     const captionInput = document.getElementById("captionInput");
     const dateInput = document.getElementById("dateInput");
     const saveMemoryBtn = document.getElementById("saveMemoryBtn");
 
+    let selectedPhotoCount = 1;
+    let selectedFiles = [null, null, null, null];
+
+    function renderUploadSlots() {
+      uploadSlotsContainer.className = `upload-slots-grid slots-${selectedPhotoCount}`;
+      let html = "";
+
+      for (let i = 0; i < selectedPhotoCount; i++) {
+        const file = selectedFiles[i];
+        const previewHtml = file
+          ? `<img src="${URL.createObjectURL(file)}" alt="Preview ${i + 1}" />`
+          : `<span>+ Pilih Foto ${selectedPhotoCount > 1 ? "#" + (i + 1) : "dari Galeri"}</span>
+             <small>${selectedPhotoCount === 1 ? "Otomatis dikompres agar ringan" : "Tap untuk pilih foto"}</small>`;
+
+        html += `
+          <label class="upload-slot" for="photoInput_${i}">
+            ${previewHtml}
+          </label>
+          <input type="file" id="photoInput_${i}" data-slot="${i}" accept="image/*" hidden />
+        `;
+      }
+
+      uploadSlotsContainer.innerHTML = html;
+
+      // Pasang listener ke setiap input slot
+      for (let i = 0; i < selectedPhotoCount; i++) {
+        const inputEl = document.getElementById(`photoInput_${i}`);
+        inputEl.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          selectedFiles[i] = file;
+          renderUploadSlots();
+        });
+      }
+    }
+
+    layoutPicker.addEventListener("click", (e) => {
+      const btn = e.target.closest(".layout-option-btn");
+      if (!btn) return;
+
+      document.querySelectorAll(".layout-option-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      selectedPhotoCount = parseInt(btn.dataset.count, 10);
+      renderUploadSlots();
+    });
+
     openUploadBtn.addEventListener("click", () => {
+      renderUploadSlots();
       uploadModal.classList.add("open");
     });
 
     closeUploadBtn.addEventListener("click", () => {
       uploadModal.classList.remove("open");
-    });
-
-    photoInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      selectedFile = file;
-      const previewUrl = URL.createObjectURL(file);
-      uploadPreviewBox.innerHTML = `<img src="${previewUrl}" alt="Preview" />`;
     });
 
     function compressImage(file, maxWidth = 1080, quality = 0.84) {
@@ -1237,43 +1477,58 @@
     }
 
     saveMemoryBtn.addEventListener("click", async () => {
-      if (!selectedFile) {
-        alert("Pilih foto dari galeri dulu ya!");
+      const activeFiles = selectedFiles.slice(0, selectedPhotoCount);
+      if (activeFiles.some((f) => !f)) {
+        alert(`Lengkapi ${selectedPhotoCount} foto terlebih dahulu ya!`);
         return;
       }
 
       saveMemoryBtn.disabled = true;
-      saveMemoryBtn.textContent = "Mengunggah kenangan...";
+      saveMemoryBtn.textContent = `Mengunggah ${selectedPhotoCount} foto...`;
 
       try {
-        const compressedBlob = await compressImage(selectedFile);
-        const fileName = `memory_${Date.now()}.jpg`;
+        const uploadedUrls = [];
 
-        const { error: uploadError } = await db.storage
-          .from("memories")
-          .upload(fileName, compressedBlob, { contentType: "image/jpeg" });
+        for (let i = 0; i < selectedPhotoCount; i++) {
+          const compressedBlob = await compressImage(activeFiles[i]);
+          const fileName = `memory_${Date.now()}_${i}.jpg`;
 
-        if (uploadError) throw uploadError;
+          const { error: uploadError } = await db.storage
+            .from("memories")
+            .upload(fileName, compressedBlob, { contentType: "image/jpeg" });
 
-        const { data: publicUrlData } = db.storage
-          .from("memories")
-          .getPublicUrl(fileName);
+          if (uploadError) throw uploadError;
+
+          const { data: publicUrlData } = db.storage
+            .from("memories")
+            .getPublicUrl(fileName);
+
+          uploadedUrls.push(publicUrlData.publicUrl);
+        }
+
+        // Jika 1 foto simpan sebagai teks URL biasa; jika >1 simpan sebagai JSON array
+        const storedImageValue = uploadedUrls.length === 1
+          ? uploadedUrls[0]
+          : JSON.stringify(uploadedUrls);
 
         const { error: insertError } = await db
           .from("alra_memories")
           .insert([{
-            image_url: publicUrlData.publicUrl,
+            image_url: storedImageValue,
             caption: captionInput.value.trim(),
             memory_date: dateInput.value.trim()
           }]);
 
         if (insertError) throw insertError;
 
-        selectedFile = null;
-        photoInput.value = "";
+        // Reset form ke default
+        selectedFiles = [null, null, null, null];
+        selectedPhotoCount = 1;
+        document.querySelectorAll(".layout-option-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.count === "1");
+        });
         captionInput.value = "";
         dateInput.value = "";
-        uploadPreviewBox.innerHTML = `<span>Pilih Foto dari Galeri HP</span><small style="color:#a96c7e; margin-top:4px;">Otomatis dikompres agar animasi ringan</small>`;
         uploadModal.classList.remove("open");
 
         await loadMemories(true);
@@ -1285,11 +1540,16 @@
       }
     });
 
-    window.deleteMemory = async function(id, imageUrl) {
+    window.deleteMemory = async function(id) {
       if (!confirm("Hapus halaman foto ini dari buku?")) return;
 
-      const fileName = imageUrl.split("/").pop();
-      await db.storage.from("memories").remove([fileName]);
+      const targetPage = pages.find((p) => p.id === id);
+      if (targetPage) {
+        const urls = targetPage.urls || parseImageUrls(targetPage.image_url);
+        const fileNames = urls.map((u) => u.split("/").pop());
+        await db.storage.from("memories").remove(fileNames);
+      }
+
       await db.from("alra_memories").delete().eq("id", id);
 
       if (currentIndex > 1) currentIndex--;
@@ -1297,6 +1557,7 @@
     };
 
     // Jalankan pertama kali
+    renderUploadSlots();
     renderStaticView(false);
     loadMemories(false);
   </script>
